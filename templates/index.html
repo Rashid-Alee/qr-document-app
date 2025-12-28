@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Document - QR App{% endblock %}
+
+{% block content %}
+<h1>📄 QR Document Generator</h1>
+<p class="subtitle">Upload your document and add a QR code</p>
+
+<form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
+    <div class="form-group">
+        <label for="document">Choose Document</label>
+        <div class="file-input-wrapper">
+            <input type="file" name="document" id="document" accept="image/*,.pdf" required>
+            <div class="file-input-display" id="fileDisplay">
+                <span>📁 Click to select file</span>
+            </div>
+        </div>
+        <small>Supported: JPG, PNG, PDF (Max 16MB)</small>
+    </div>
+    
+    <div class="form-group">
+        <label for="qr_position">QR Code Position</label>
+        <div class="position-grid">
+            <label class="position-option">
+                <input type="radio" name="qr_position" value="top-left">
+                <span class="position-box">
+                    <span class="qr-marker top-left"></span>
+                    Top Left
+                </span>
+            </label>
+            <label class="position-option">
+                <input type="radio" name="qr_position" value="top-right" checked>
+                <span class="position-box">
+                    <span class="qr-marker top-right"></span>
+                    Top Right
+                </span>
+            </label>
+            <label class="position-option">
+                <input type="radio" name="qr_position" value="bottom-left">
+                <span class="position-box">
+                    <span class="qr-marker bottom-left"></span>
+                    Bottom Left
+                </span>
+            </label>
+            <label class="position-option">
+                <input type="radio" name="qr_position" value="bottom-right">
+                <span class="position-box">
+                    <span class="qr-marker bottom-right"></span>
+                    Bottom Right
+                </span>
+            </label>
+        </div>
+    </div>
+    
+    <button type="submit" class="btn">🚀 Generate QR Code</button>
+</form>
+
+<style>
+    .form-group {
+        margin-bottom: 25px;
+    }
+    
+    label {
+        display: block;
+        color: #333;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+    
+    small {
+        color: #999;
+        font-size: 12px;
+    }
+    
+    .file-input-wrapper {
+        position: relative;
+    }
+    
+    input[type="file"] {
+        position: absolute;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+        z-index: 2;
+    }
+    
+    .file-input-display {
+        border: 2px dashed #667eea;
+        border-radius: 10px;
+        padding: 30px;
+        text-align: center;
+        background: #f8f9ff;
+        transition: all 0.3s;
+    }
+    
+    .file-input-display:hover {
+        background: #eef0ff;
+        border-color: #764ba2;
+    }
+    
+    .position-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .position-option {
+        cursor: pointer;
+    }
+    
+    .position-option input[type="radio"] {
+        display: none;
+    }
+    
+    .position-box {
+        display: block;
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        position: relative;
+        transition: all 0.3s;
+        background: #f8f9ff;
+        height: 100px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+    }
+    
+    .position-option input[type="radio"]:checked + .position-box {
+        border-color: #667eea;
+        background: #eef0ff;
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+    }
+    
+    .qr-marker {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: #667eea;
+        border-radius: 3px;
+    }
+    
+    .qr-marker.top-left {
+        top: 10px;
+        left: 10px;
+    }
+    
+    .qr-marker.top-right {
+        top: 10px;
+        right: 10px;
+    }
+    
+    .qr-marker.bottom-left {
+        bottom: 35px;
+        left: 10px;
+    }
+    
+    .qr-marker.bottom-right {
+        bottom: 35px;
+        right: 10px;
+    }
+</style>
+
+<script>
+    document.getElementById('document').addEventListener('change', function(e) {
+        const fileName = e.target.files[0]?.name || 'Click to select file';
+        document.getElementById('fileDisplay').innerHTML = `<span>📄 ${fileName}</span>`;
+    });
+</script>
+{% endblock %}

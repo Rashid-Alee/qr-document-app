@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}View Document - {{ filename }}{% endblock %}
+
+{% block content %}
+<div class="view-content">
+    <h1>📱 Scanned Document</h1>
+    <p class="subtitle">{{ filename }}</p>
+    
+    <div class="document-viewer">
+        <img src="/preview/{{ doc_id }}" alt="Document" id="documentImage">
+    </div>
+    
+    <div class="actions">
+        <a href="/download/{{ doc_id }}" class="btn btn-download">
+            📥 Download Document
+        </a>
+        <button onclick="shareDocument()" class="btn btn-share">
+            🔗 Share Link
+        </button>
+    </div>
+    
+    <div class="document-info">
+        <p><strong>Document ID:</strong> <code>{{ doc_id }}</code></p>
+        <p class="info-text">✅ This document is stored securely and can be accessed anytime</p>
+    </div>
+</div>
+
+<style>
+    .view-content {
+        text-align: center;
+    }
+    
+    .document-viewer {
+        background: #f5f5f5;
+        border-radius: 15px;
+        padding: 20px;
+        margin: 20px 0;
+        box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    #documentImage {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    .actions {
+        margin: 25px 0;
+    }
+    
+    .btn {
+        display: block;
+        margin: 10px 0;
+        text-decoration: none;
+    }
+    
+    .btn-download {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+    
+    .btn-share {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .document-info {
+        background: #f8f9ff;
+        border-radius: 10px;
+        padding: 20px;
+        margin-top: 20px;
+        text-align: left;
+    }
+    
+    .document-info p {
+        margin: 10px 0;
+        color: #666;
+    }
+    
+    .document-info code {
+        background: white;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-family: 'Courier New', monospace;
+        color: #667eea;
+        border: 1px solid #ddd;
+    }
+    
+    .info-text {
+        font-size: 14px;
+        color: #28a745;
+        margin-top: 15px;
+    }
+    
+    @media (max-width: 600px) {
+        .document-viewer {
+            padding: 10px;
+        }
+    }
+</style>
+
+<script>
+    function shareDocument() {
+        const url = window.location.href;
+        
+        if (navigator.share) {
+            navigator.share({
+                title: 'Document - {{ filename }}',
+                text: 'Check out this document',
+                url: url
+            }).catch(err => {
+                copyToClipboard(url);
+            });
+        } else {
+            copyToClipboard(url);
+        }
+    }
+    
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            alert('Link copied to clipboard!');
+        }).catch(err => {
+            prompt('Copy this link:', text);
+        });
+    }
+</script>
+{% endblock %}

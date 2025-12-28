@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Success - QR Document App{% endblock %}
+
+{% block content %}
+<div class="success-content">
+    <div class="success-icon">✅</div>
+    <h1>Success!</h1>
+    <p class="subtitle">Your QR code has been generated</p>
+    
+    <div class="info-box">
+        <h3>Document ID</h3>
+        <code>{{ doc_id }}</code>
+    </div>
+    
+    <div class="info-box">
+        <h3>QR Code URL</h3>
+        <code class="url">{{ qr_url }}</code>
+    </div>
+    
+    <div class="actions">
+        <a href="/download/{{ doc_id }}" class="btn btn-primary">
+            📥 Download Document with QR
+        </a>
+        <a href="/view/{{ doc_id }}" class="btn btn-secondary" target="_blank">
+            👁️ Preview Document
+        </a>
+        <a href="/" class="btn btn-outline">
+            ➕ Upload Another Document
+        </a>
+    </div>
+    
+    <div class="info-note">
+        <p>💡 <strong>How it works:</strong></p>
+        <p>The QR code is now printed on your document. When scanned, it will open this document on any mobile device!</p>
+        <p>The document will be stored permanently in our database.</p>
+    </div>
+</div>
+
+<style>
+    .success-content {
+        text-align: center;
+    }
+    
+    .success-icon {
+        font-size: 80px;
+        margin-bottom: 20px;
+        animation: bounce 0.5s ease;
+    }
+    
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+    
+    .info-box {
+        background: #f8f9ff;
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+    }
+    
+    .info-box h3 {
+        color: #667eea;
+        font-size: 14px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+    
+    code {
+        background: white;
+        padding: 10px 15px;
+        border-radius: 5px;
+        display: inline-block;
+        font-family: 'Courier New', monospace;
+        color: #333;
+        border: 1px solid #ddd;
+    }
+    
+    code.url {
+        word-break: break-all;
+        max-width: 100%;
+    }
+    
+    .actions {
+        margin: 30px 0;
+    }
+    
+    .btn {
+        display: block;
+        margin: 10px 0;
+        text-decoration: none;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .btn-secondary {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+    
+    .btn-outline {
+        background: white;
+        color: #667eea;
+        border: 2px solid #667eea;
+    }
+    
+    .btn-outline:hover {
+        background: #667eea;
+        color: white;
+    }
+    
+    .info-note {
+        background: #fff9e6;
+        border-left: 4px solid #ffc107;
+        padding: 15px;
+        margin-top: 30px;
+        text-align: left;
+        border-radius: 5px;
+    }
+    
+    .info-note p {
+        margin: 5px 0;
+        color: #666;
+        font-size: 14px;
+    }
+    
+    .info-note strong {
+        color: #333;
+    }
+</style>
+{% endblock %}

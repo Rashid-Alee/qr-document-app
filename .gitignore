@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Flask
+instance/
+.webassets-cache
+
+# Database (files will be created on server)
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploads (will be created on server)
+uploads/*
+database/*
+
+# Keep directory structure
+!uploads/.gitkeep
+!database/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local testing
+.env
